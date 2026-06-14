@@ -37,23 +37,6 @@ export function bigintToDbInt(value: bigint): number {
   return Number(value);
 }
 
-/** Parsed from `import_dedup_filter` (int[]); ignores out-of-range indices. */
-export function parseDedupSkipIndices(raw: unknown, rowCount: number): Set<number> {
-  const out = new Set<number>();
-  if (!Array.isArray(raw)) {
-    return out;
-  }
-  for (const x of raw) {
-    let n: number | null = null;
-    if (typeof x === 'number' && Number.isInteger(x)) n = x;
-    else if (typeof x === 'string' && /^\d+$/.test(x)) n = parseInt(x, 10);
-    if (n !== null && n >= 0 && n < rowCount) {
-      out.add(n);
-    }
-  }
-  return out;
-}
-
 export function isCategorizationSource(value: unknown): value is CategorizationSource {
   return (
     value === 'rule' ||

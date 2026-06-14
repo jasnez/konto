@@ -16,12 +16,11 @@ import {
 } from './shared';
 
 export type FinalizeImportResult =
-  | { success: true; data: { imported: number; skippedDuplicates: number } }
+  | { success: true; data: { imported: number } }
   | { success: false; error: 'VALIDATION_ERROR'; details: ValidationDetails }
   | { success: false; error: 'UNAUTHORIZED' }
   | { success: false; error: 'NOT_FOUND' }
   | { success: false; error: 'BAD_STATE' }
-  | { success: false; error: 'ALL_DUPLICATES' }
   | { success: false; error: 'DATABASE_ERROR' }
   | { success: false; error: 'EXTERNAL_SERVICE_ERROR' };
 
@@ -76,6 +75,6 @@ export async function finalizeImport(input: unknown): Promise<FinalizeImportResu
   revalidatePath(`/import/${batchId}`);
   return {
     success: true,
-    data: { imported: persist.imported, skippedDuplicates: 0 },
+    data: { imported: persist.imported },
   };
 }
