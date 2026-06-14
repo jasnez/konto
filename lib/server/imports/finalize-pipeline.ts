@@ -6,11 +6,9 @@ import {
   STORAGE_BUCKET,
   bigintToDbInt,
   extractImportedCount,
-  parseDedupSkipIndices,
   type SupabaseClient,
 } from '@/lib/server/actions/imports/shared';
 import type {
-  FilterDuplicatesResult,
   LoadFinalizeContextResult,
   PersistFinalizedBatchResult,
   PrepareImportRowsResult,
@@ -330,35 +328,6 @@ export async function prepareImportRows(
   }
 
   return { ok: true, prepared };
-}
-
-/**
- * Phase 3: Dedup filter via RPC. Returns the rows to insert and how many were
- * skipped as duplicates.
- */
-export async function filterDuplicates(
-  supabase: SupabaseClient,
-  accountId: string,
-  prepared: PreparedImportRow[],
-  userId: string,
-): Promise<FilterDuplicatesResult> {
-  const dedupPayload = prepared.map((r) => ({
-    transaction_date: r.transaction_date,
-    original_amount_cents: r.original_amount_cents,
-    merchant_raw: r.merchant_raw,
-  }));
-
-  const { data: rawSkip, error: dedupErr } = await supabase.rpc('import_dedup_filter', {
-    p_account_id: accountId,
-    p_rows: dedupPayload,
-  });
-  if (dedupErr) {
-    logSafe('finalize_import_dedup', { userId, error: dedupErr.message });
-    return { ok: false, error: 'DATABASE_ERROR' };
-  }
-  const skip = parseDedupSkipIndices(rawSkip, prepared.length);
-  const toInsert = prepared.filter((_, i) => !skip.has(i));
-  return { ok: true, toInsert, skipped: skip.size };
 }
 
 /**

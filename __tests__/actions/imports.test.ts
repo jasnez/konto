@@ -158,9 +158,6 @@ interface SupabaseStubOptions {
   batch?: BatchRow | null;
   staging?: StagedRow[];
   profile?: ProfileRow | null;
-  /** Indices (0-based) to skip from `import_dedup_filter` RPC. */
-  dedupSkipIndices?: number[];
-  importDedupError?: { message: string } | null;
   rpcResult?: unknown;
   rpcError?: { message: string } | null;
   storageRemoveError?: { message: string } | null;
@@ -203,15 +200,6 @@ function buildSupabase(options: SupabaseStubOptions): SupabaseStub {
   const rpcSpy = vi
     .fn()
     .mockImplementation((name: string, args: Record<string, unknown> | undefined) => {
-      if (name === 'import_dedup_filter') {
-        if (options.importDedupError) {
-          return Promise.resolve({ data: null, error: options.importDedupError });
-        }
-        return Promise.resolve({
-          data: options.dedupSkipIndices ?? [],
-          error: null,
-        });
-      }
       if (name === 'finalize_import_batch') {
         const pRows = args?.p_rows;
         const n = Array.isArray(pRows) ? pRows.length : 0;
@@ -459,7 +447,7 @@ describe('finalizeImport', () => {
 
     const result = await finalizeImport({ batchId: BATCH_ID });
 
-    expect(result).toEqual({ success: true, data: { imported: 1, skippedDuplicates: 0 } });
+    expect(result).toEqual({ success: true, data: { imported: 1 } });
     // S-1: finalize no longer calls import_dedup_filter — dedup moved to parse/review.
     expect(stub.rpcSpy.mock.calls.some((c) => c[0] === 'import_dedup_filter')).toBe(false);
     expect(stub.rpcSpy).toHaveBeenCalledWith('finalize_import_batch', {
@@ -534,7 +522,7 @@ describe('finalizeImport', () => {
     });
 
     const result = await finalizeImport({ batchId: BATCH_ID });
-    expect(result).toEqual({ success: true, data: { imported: 2, skippedDuplicates: 0 } });
+    expect(result).toEqual({ success: true, data: { imported: 2 } });
     expect(stub.rpcSpy.mock.calls.some((c) => c[0] === 'import_dedup_filter')).toBe(false);
     const fin = stub.rpcSpy.mock.calls.find((c) => c[0] === 'finalize_import_batch')?.[1] as {
       p_rows: unknown[];
@@ -573,7 +561,6 @@ describe('finalizeImport', () => {
         },
       ],
       profile: { base_currency: 'BAM' },
-      dedupSkipIndices: [],
     });
     vi.mocked(createClient).mockResolvedValue(stub.client as never);
     vi.mocked(convertToBase).mockResolvedValue({
@@ -585,7 +572,7 @@ describe('finalizeImport', () => {
     });
 
     const result = await finalizeImport({ batchId: BATCH_ID });
-    expect(result).toEqual({ success: true, data: { imported: 2, skippedDuplicates: 0 } });
+    expect(result).toEqual({ success: true, data: { imported: 2 } });
     const fin = stub.rpcSpy.mock.calls.find((c) => c[0] === 'finalize_import_batch')?.[1] as {
       p_rows: unknown[];
     };
@@ -623,7 +610,6 @@ describe('finalizeImport', () => {
         },
       ],
       profile: { base_currency: 'BAM' },
-      dedupSkipIndices: [],
     });
     vi.mocked(createClient).mockResolvedValue(stub.client as never);
     vi.mocked(convertToBase).mockResolvedValue({
@@ -635,7 +621,7 @@ describe('finalizeImport', () => {
     });
 
     const result = await finalizeImport({ batchId: BATCH_ID });
-    expect(result).toEqual({ success: true, data: { imported: 2, skippedDuplicates: 0 } });
+    expect(result).toEqual({ success: true, data: { imported: 2 } });
   });
 
   it('allows "BINGO" vs "BINGO MARKET" when the RPC does not mark them as duplicates (trigram lives in SQL)', async () => {
@@ -670,7 +656,6 @@ describe('finalizeImport', () => {
       ],
       profile: { base_currency: 'BAM' },
       /** Simulates similarity ≤ 0.8 between normalised strings in Postgres. */
-      dedupSkipIndices: [],
     });
     vi.mocked(createClient).mockResolvedValue(stub.client as never);
     vi.mocked(convertToBase).mockResolvedValue({
@@ -682,7 +667,7 @@ describe('finalizeImport', () => {
     });
 
     const result = await finalizeImport({ batchId: BATCH_ID });
-    expect(result).toEqual({ success: true, data: { imported: 2, skippedDuplicates: 0 } });
+    expect(result).toEqual({ success: true, data: { imported: 2 } });
   });
 
   it('returns BAD_STATE when the batch is not in ready status', async () => {

@@ -420,10 +420,6 @@ export function ImportReviewClient({
         if (!res.success) {
           if (res.error === 'BAD_STATE') {
             toast.error('Uvoz nije spreman za potvrdu.');
-          } else if (res.error === 'ALL_DUPLICATES') {
-            toast.error(
-              'Sve odabrane stavke već postoje kao transakcije. Izmijeni ih ili isključi duplikate.',
-            );
           } else if (res.error === 'EXTERNAL_SERVICE_ERROR') {
             toast.error('Servis za tečajeve trenutno ne odgovara. Pokušaj za minut.');
           } else {
@@ -431,13 +427,7 @@ export function ImportReviewClient({
           }
           return;
         }
-        if (res.data.skippedDuplicates > 0) {
-          toast.success(
-            `Uvezeno ${String(res.data.imported)} transakcija. ${String(res.data.skippedDuplicates)} preskočene kao duplikati.`,
-          );
-        } else {
-          toast.success(`Uvezeno ${String(res.data.imported)} transakcija.`);
-        }
+        toast.success(`Uvezeno ${String(res.data.imported)} transakcija.`);
         router.push('/transakcije');
       });
     },

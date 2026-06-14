@@ -70,10 +70,6 @@ export type PrepareImportRowsResult =
   | { ok: true; prepared: PreparedImportRow[] }
   | { ok: false; error: 'EXTERNAL_SERVICE_ERROR' };
 
-export type FilterDuplicatesResult =
-  | { ok: true; toInsert: PreparedImportRow[]; skipped: number }
-  | { ok: false; error: 'DATABASE_ERROR' };
-
 export type PersistFinalizedBatchResult =
   | { ok: true; imported: number }
   | { ok: false; error: 'UNAUTHORIZED' | 'NOT_FOUND' | 'BAD_STATE' | 'DATABASE_ERROR' };
