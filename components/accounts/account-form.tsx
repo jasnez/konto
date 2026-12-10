@@ -154,7 +154,7 @@ function CreateAccountForm({ onSuccess, successToast, draftKey }: CreateAccountF
     }
     if (result.error === 'OPENING_BALANCE_CATEGORY_MISSING') {
       toast.error('Nešto je nepotpuno na strani Konta.', {
-        description: 'Javi nam na hello@konto.app i riješićemo za nekoliko minuta.',
+        description: 'Pokušaj ponovo malo kasnije.',
       });
       return;
     }

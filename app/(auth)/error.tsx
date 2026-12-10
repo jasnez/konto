@@ -29,11 +29,7 @@ export default function AuthSegmentError({ error, reset }: ErrorProps) {
         <p className="text-sm font-mono text-muted-foreground">Greška</p>
         <h1 className="text-xl font-semibold tracking-tight">Prijava trenutno ne radi</h1>
         <p className="text-sm text-muted-foreground">
-          Pokušaj opet. Ako se nastavi, otvori{' '}
-          <Link href="/kontakt" className="text-primary underline-offset-4 hover:underline">
-            kontakt
-          </Link>{' '}
-          stranicu.
+          Pokušaj opet. Ako se nastavi, probaj ponovo malo kasnije.
         </p>
         {error.digest ? (
           <p className="text-xs font-mono text-muted-foreground">ref: {error.digest}</p>

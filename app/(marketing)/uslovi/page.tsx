@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'Šta očekivati od Konto-a, šta se očekuje od tebe, i pravna pitanja.',
 };
 
-const LAST_UPDATED = '2. maj 2026.';
+const LAST_UPDATED = '10. decembar 2026.';
 
 function Section({
   id,
@@ -204,17 +204,7 @@ export default function UsloviPage() {
             <strong className="text-foreground">čuvaš pristup svom mailu</strong> — login se vrši
             kroz magic link, pa ko god kontroliše tvoj email kontroliše i tvoj Konto nalog;
           </li>
-          <li>jedan korisnik = jedan nalog (ne dijeli kredencijale s drugima);</li>
-          <li>
-            ako primijetiš sumnjivu aktivnost, javiš nam na{' '}
-            <a
-              href="mailto:security@konto.app"
-              className="font-medium text-primary hover:underline"
-            >
-              security@konto.app
-            </a>
-            .
-          </li>
+          <li>jedan korisnik = jedan nalog (ne dijeli kredencijale s drugima).</li>
         </ul>
       </Section>
 
@@ -247,14 +237,7 @@ export default function UsloviPage() {
         <ul className="list-disc space-y-1 pl-5">
           <li>
             pokušati pristupiti tuđim nalozima, podacima ili infrastrukturi (penetration testing
-            samo uz prethodnu pisanu saglasnost — vidi{' '}
-            <a
-              href="mailto:security@konto.app"
-              className="font-medium text-primary hover:underline"
-            >
-              security@konto.app
-            </a>
-            );
+            samo uz prethodnu pisanu saglasnost);
           </li>
           <li>
             namjerno opteretiti servis (DDoS, scraping, brute force) ili ometati rad za druge
@@ -374,11 +357,7 @@ export default function UsloviPage() {
       <Section id="pravo" title="12. Mjerodavno pravo i sporovi">
         <p>
           Na ove uslove primjenjuje se pravo Bosne i Hercegovine. Spor pokušavamo riješiti
-          dobronamjerno i mailom prije nego što ide na sud — javi nam na{' '}
-          <a href="mailto:hello@konto.app" className="font-medium text-primary hover:underline">
-            hello@konto.app
-          </a>{' '}
-          i odgovaramo unutar 30 dana.
+          dobronamjerno prije nego što ide na sud.
         </p>
         <p>
           Ako se ne riješi sporazumno, nadležan je stvarno nadležni sud u Bosni i Hercegovini. Ako
@@ -388,32 +367,10 @@ export default function UsloviPage() {
       </Section>
 
       <Section id="kontakt" title="13. Kontakt">
-        <ul className="list-disc space-y-1 pl-5">
-          <li>
-            Opća pitanja, podrška →{' '}
-            <a href="mailto:hello@konto.app" className="font-medium text-primary hover:underline">
-              hello@konto.app
-            </a>
-          </li>
-          <li>
-            Privatnost / podaci →{' '}
-            <a
-              href="mailto:privatnost@konto.app"
-              className="font-medium text-primary hover:underline"
-            >
-              privatnost@konto.app
-            </a>
-          </li>
-          <li>
-            Sigurnost / prijava ranjivosti →{' '}
-            <a
-              href="mailto:security@konto.app"
-              className="font-medium text-primary hover:underline"
-            >
-              security@konto.app
-            </a>
-          </li>
-        </ul>
+        <p>
+          Konto je trenutno u zatvorenom testiranju sa jednim korisnikom i još nema javni kontakt.
+          Kontakt podaci će se dodati prije javnog launch-a.
+        </p>
       </Section>
     </div>
   );
