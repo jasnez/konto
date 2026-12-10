@@ -145,7 +145,7 @@ jobs:
 
   e2e:
     name: E2E (non-slow) — PR & main
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       SUPABASE_GEN_SKIP: '1'
@@ -170,7 +170,7 @@ jobs:
   e2e-slow:
     name: E2E @slow (cijeli import) — main
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       SUPABASE_GEN_SKIP: '1'
