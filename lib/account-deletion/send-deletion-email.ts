@@ -10,7 +10,7 @@ Ako si se predomislio, klikni ovdje da otkažeš brisanje (link važi 24 sata):
 
 ${cancelUrl}
 
-Ako nisi ti zatražio, odmah klikni gore i javi nam.
+Ako nisi ti zatražio, odmah klikni gore da otkažeš brisanje.
 
 Konto tim`;
 
@@ -18,7 +18,7 @@ Konto tim`;
 <p>Zatražio si brisanje tvog Konto naloga. Za 30 dana će se podaci trajno obrisati.</p>
 <p>Ako si se predomislio, klikni ovdje da otkažeš brisanje (link važi 24 sata):</p>
 <p><a href="${escapeHtml(cancelUrl)}">Otkaži brisanje</a></p>
-<p>Ako nisi ti zatražio, odmah klikni gore i javi nam.</p>
+<p>Ako nisi ti zatražio, odmah klikni gore da otkažeš brisanje.</p>
 <p>Konto tim</p>`;
 
   return { text, html };

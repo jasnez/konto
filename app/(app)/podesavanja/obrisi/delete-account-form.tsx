@@ -21,7 +21,7 @@ const ERROR_MESSAGES: Record<ActionError, string> = {
   ALREADY_PENDING: 'Nalog je već označen za brisanje.',
   EMAIL_SEND_FAILED: 'Nismo mogli poslati email. Pokušaj ponovo.',
   EMAIL_NOT_CONFIGURED:
-    'Email servis trenutno ne radi. Javi nam na hello@konto.app — ovo je naš propust.',
+    'Email servis trenutno ne radi. Pokušaj ponovo malo kasnije — ovo je naš propust.',
   DATABASE_ERROR: 'Nije uspjelo. Pokušaj ponovo.',
 };
 

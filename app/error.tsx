@@ -53,7 +53,7 @@ function classifyError(err: Error): {
       type: 'server',
       label: 'Greška servera',
       title: 'Nešto nije u redu na našoj strani',
-      message: 'Naš tim je obaviješten o problemu. Pokušaj ponovo ili nas kontaktiraj za pomoć.',
+      message: 'Naš tim je obaviješten o problemu. Pokušaj ponovo za trenutak.',
     };
   }
 
@@ -70,7 +70,8 @@ function classifyError(err: Error): {
     type: 'unknown',
     label: 'Greška',
     title: 'Nešto nije u redu',
-    message: 'Pokušaj ponovo za trenutak. Ako se problem ponavlja, javi se podršci.',
+    message:
+      'Pokušaj ponovo za trenutak. Ako se problem ponavlja, osvježi stranicu ili se vrati kasnije.',
   };
 }
 

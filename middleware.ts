@@ -6,7 +6,7 @@ import { updateSession } from '@/lib/supabase/middleware';
 // updateSession() saves two Supabase round-trips per request, which is the
 // dominant cost when bots/SEO crawlers hit public content. CSP nonce is
 // still set so inline hydration scripts continue to work.
-const PUBLIC_PAGE_PATHS = new Set(['/', '/privatnost', '/uslovi', '/kontakt', '/sigurnost']);
+const PUBLIC_PAGE_PATHS = new Set(['/', '/privatnost', '/uslovi', '/sigurnost']);
 
 function buildCsp(nonce: string): string {
   // Include the explicit Supabase URL so the browser-side Supabase client

@@ -163,31 +163,12 @@ export default function SigurnostPage() {
           </CardHeader>
           <CardContent className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              Ako pronađeš ranjivost koja može uticati na povjerljivost, integritet ili dostupnost
-              korisničkih podataka, javi nam direktno na{' '}
-              <a
-                href="mailto:security@konto.app"
-                className="font-medium text-primary hover:underline"
-              >
-                security@konto.app
-              </a>
-              . Odgovaramo unutar 72 sata.
+              Konto je trenutno u zatvorenom testiranju sa jednim korisnikom i još nema javni kanal
+              za prijavu ranjivosti. Kontakt podaci će se dodati prije javnog launch-a.
             </p>
             <p>
-              Za prvi kontakt dovoljan je opis problema i koraci za reprodukciju — exploit detalje
-              ne moraš slati u istom mailu. Molimo te da ne pokrećeš testove koji opterećuju servis
-              (DDoS, masovni scraping) ni da pristupaš tuđim nalozima; ozbiljnost prijave cijenimo,
-              ali ne na štetu drugih korisnika.
-            </p>
-            <p>
-              Strojno čitljiva verzija je na{' '}
-              <a
-                href="/.well-known/security.txt"
-                className="font-medium text-primary hover:underline"
-              >
-                /.well-known/security.txt
-              </a>{' '}
-              (RFC 9116).
+              Molimo te da ne pokrećeš testove koji opterećuju servis (DDoS, masovni scraping) ni da
+              pristupaš tuđim nalozima.
             </p>
           </CardContent>
         </Card>

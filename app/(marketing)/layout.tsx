@@ -33,12 +33,6 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             >
               Uslovi
             </Link>
-            <Link
-              href="/kontakt"
-              className="hover:text-foreground hover:underline hover:underline-offset-4"
-            >
-              Kontakt
-            </Link>
           </nav>
         </div>
       </footer>

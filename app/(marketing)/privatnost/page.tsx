@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'Kako Konto čuva tvoje podatke i koja su tvoja prava.',
 };
 
-const LAST_UPDATED = '10. maj 2026.';
+const LAST_UPDATED = '10. decembar 2026.';
 
 function Section({
   id,
@@ -111,17 +111,7 @@ export default function PrivatnostPage() {
         <p>
           Konto razvija nezavisni developer iz Bosne i Hercegovine. Aplikacija je trenutno u
           zatvorenom beta režimu. Pravno ime entiteta i registrirana adresa dopuniti će se prije
-          javnog launch-a; do tada možeš nas kontaktirati direktno preko maila.
-        </p>
-        <p>
-          Za sva pitanja vezana za obradu tvojih podataka, piši na{' '}
-          <a
-            href="mailto:privatnost@konto.app"
-            className="font-medium text-primary hover:underline"
-          >
-            privatnost@konto.app
-          </a>
-          .
+          javnog launch-a. Aplikacija trenutno još nema javni kontakt.
         </p>
       </Section>
 
@@ -332,7 +322,7 @@ export default function PrivatnostPage() {
           </li>
           <li>
             <strong className="text-foreground">Prigovor</strong> na obradu po legitimnom interesu —
-            javi nam mailom.
+            trenutno nema javnog kanala za prigovor (vidi 8. Kontakt).
           </li>
           <li>
             <strong className="text-foreground">Žalbu</strong> nadzornom tijelu — u BiH je to
@@ -360,41 +350,16 @@ export default function PrivatnostPage() {
           </li>
         </ul>
         <p>
-          <strong className="text-foreground">Ako otkriješ ranjivost</strong> u Konto-u, javi na{' '}
-          <a href="mailto:security@konto.app" className="font-medium text-primary hover:underline">
-            security@konto.app
-          </a>
-          . Odgovaramo unutar 72 sata.
+          <strong className="text-foreground">Prijava ranjivosti:</strong> Konto je u zatvorenom
+          testiranju sa jednim korisnikom i još nema javni kanal za prijavu ranjivosti.
         </p>
       </Section>
 
       <Section id="kontakt" title="8. Kontakt">
-        <ul className="list-disc space-y-1 pl-5">
-          <li>
-            Privatnost / podaci →{' '}
-            <a
-              href="mailto:privatnost@konto.app"
-              className="font-medium text-primary hover:underline"
-            >
-              privatnost@konto.app
-            </a>
-          </li>
-          <li>
-            Sigurnost →{' '}
-            <a
-              href="mailto:security@konto.app"
-              className="font-medium text-primary hover:underline"
-            >
-              security@konto.app
-            </a>
-          </li>
-          <li>
-            Sve ostalo →{' '}
-            <a href="mailto:hello@konto.app" className="font-medium text-primary hover:underline">
-              hello@konto.app
-            </a>
-          </li>
-        </ul>
+        <p>
+          Konto je trenutno u zatvorenom testiranju sa jednim korisnikom i još nema javni kontakt.
+          Kontakt podaci će se dodati prije javnog launch-a.
+        </p>
       </Section>
 
       <Section id="izmjene" title="9. Izmjene politike">

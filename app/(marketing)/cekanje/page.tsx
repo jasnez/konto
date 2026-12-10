@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Mail } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Lista čekanja — Konto',
-  description:
-    'Konto je trenutno u zatvorenom beta testu. Prijavi se na čekanje da te obavijestimo kad se otvorimo.',
+  description: 'Konto je trenutno u zatvorenom testiranju i za sada ne prima nove korisnike.',
 };
 
 /**
@@ -21,22 +19,8 @@ export default function CekanjePage() {
       <div className="space-y-3">
         <h1 className="text-2xl font-semibold sm:text-3xl">Lista čekanja</h1>
         <p className="text-sm text-muted-foreground sm:text-base">
-          Konto je trenutno u zatvorenom beta testu. Otvorit ćemo se kad budemo sigurni da
-          aplikacija stoji na svojim nogama. Ako želiš da te obavijestimo, javi se direktno — forma
-          za čekanje stiže uskoro.
-        </p>
-      </div>
-      <div className="flex items-center gap-3 rounded-xl border border-dashed p-4 text-sm">
-        <Mail className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
-        <p className="text-muted-foreground">
-          Pošalji email na{' '}
-          <a
-            href="mailto:hello@konto.app"
-            className="font-medium text-primary underline underline-offset-4 hover:no-underline"
-          >
-            hello@konto.app
-          </a>{' '}
-          i dodajemo te na listu.
+          Konto je trenutno u zatvorenom testiranju i za sada ne prima nove korisnike. Otvorit ćemo
+          se kad budemo sigurni da aplikacija stoji na svojim nogama.
         </p>
       </div>
       <div className="text-sm">
