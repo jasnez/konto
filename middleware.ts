@@ -42,13 +42,17 @@ function buildCsp(nonce: string): string {
 }
 
 export async function middleware(request: NextRequest) {
-  // Generate a fresh nonce for every request. Next.js App Router reads
-  // x-nonce from the forwarded request headers and applies it to all its
-  // inline hydration <script> tags automatically (since Next 13.4).
+  // Generate a fresh nonce for every request. While rendering, Next.js App
+  // Router parses the Content-Security-Policy header of the *request* and puts
+  // that nonce on all of its own <script> tags, so the policy is forwarded on
+  // the request headers as well as sent on the response. x-nonce is for our
+  // own code: app/layout.tsx passes it to the inline theme script.
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+  const csp = buildCsp(nonce);
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('Content-Security-Policy', csp);
 
   // Public marketing/disclosure paths: skip Supabase session refresh.
   // Saves two Supabase round-trips per request — the dominant middleware
@@ -56,13 +60,13 @@ export async function middleware(request: NextRequest) {
   // so inline hydration scripts continue to work.
   if (PUBLIC_PAGE_PATHS.has(request.nextUrl.pathname)) {
     const response = NextResponse.next({ request: { headers: requestHeaders } });
-    response.headers.set('Content-Security-Policy', buildCsp(nonce));
+    response.headers.set('Content-Security-Policy', csp);
     return response;
   }
 
   const response = await updateSession(request, requestHeaders);
 
-  response.headers.set('Content-Security-Policy', buildCsp(nonce));
+  response.headers.set('Content-Security-Policy', csp);
 
   return response;
 }

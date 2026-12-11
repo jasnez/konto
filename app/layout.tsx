@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import { headers } from 'next/headers';
 import { NetworkStatusToast } from '@/components/app/network-status-toast';
 import { ServiceWorkerRegister } from '@/components/app/service-worker-register';
 import { HashSessionHandler } from '@/components/auth/hash-session-handler';
@@ -83,11 +84,20 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // CSP nonce that middleware.ts generated for this request; next-themes needs
+  // it for its inline theme script. Do not remove the headers() read: it is
+  // also what makes every page render per request. A page prerendered at build
+  // time has no request, so Next.js cannot put the nonce on its <script> tags
+  // and the browser blocks them all (no hydration).
+  // The header is absent on paths outside the middleware matcher; those
+  // responses carry no CSP either, so no nonce is needed.
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+
   return (
     <html lang="bs" suppressHydrationWarning>
       <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
@@ -96,6 +106,7 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
+          nonce={nonce}
         >
           <HashSessionHandler />
           <NetworkStatusToast />
