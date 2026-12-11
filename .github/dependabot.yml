@@ -1,0 +1,59 @@
+# Dependabot version updates. Weekly, minor and patch only for npm, grouped so
+# the number of pull requests stays small. Options reference:
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Sarajevo
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # A dependency joins the first group it matches, so `next` must stay
+      # above the catch-all group. Next gets its own pull request because a
+      # Next bump is the most likely one to break the build.
+      next:
+        patterns:
+          - 'next'
+          - '@next/*'
+        update-types:
+          - minor
+          - patch
+      npm-minor-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Major upgrades are planned by hand.
+      - dependency-name: '*'
+        update-types:
+          - 'version-update:semver-major'
+      # The pdfjs-dist upgrade is a separate, planned piece of work. Remove
+      # this rule when that upgrade lands.
+      - dependency-name: 'pdfjs-dist'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Sarajevo
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      # Actions are pinned to major tags (`@v4`), so major bumps are the only
+      # updates there are. They are allowed here and arrive as one pull request.
+      actions:
+        patterns:
+          - '*'
