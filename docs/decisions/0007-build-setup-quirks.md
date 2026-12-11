@@ -52,9 +52,11 @@ Tokom build-a izlaze sljedeći warnings; svi su poznati i ignorisani:
 
 | Warning                                                              | Razlog                                                                                                            | Šta NE raditi                                                                                     |
 | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `[@sentry/nextjs] DEPRECATED ... (some-helper)`                      | Sentry SDK postepena migracija helpers-a; verzija koju koristimo emituje upozorenje za helpers koji još rade.     | Ne nadograditi Sentry SDK preko trenutne verzije bez prethodnog testiranja Edge runtime config-a. |
+| `[@sentry/nextjs] DEPRECATION WARNING ... sentry.client.config.ts`   | Sentry preporučuje preimenovanje u `instrumentation-client.ts`; radi jer production build ne koristi Turbopack.   | Ne preimenovati usput (zasebna stvar). Ne nadograditi Sentry SDK bez testa Edge runtime config-a. |
 | `lib/parser/extract-text.ts uses import.meta`                        | Next.js bundler upozorava na `import.meta.url`; legitimno korišćenje za worker URL.                               | Ne refaktorisati. `import.meta.url` je standard za worker URL resolution.                         |
 | `Couldn't auto-detect ESLint config (looking for .eslintrc.json...)` | Upozorenje od starije linter integracije koja ne razumije flat config; ESLint 9 i naš custom flat config rade ok. | Ne dodavati `.eslintrc.json` da "ušutiš" warning. Vidi tačku 2 — to bi razbilo custom rules.      |
+
+Popravljeno (2026-12-11): upozorenje `[@sentry/nextjs] Importing 'withSentryConfig' from '@sentry/nextjs' is deprecated ...` se više NE očekuje. `next.config.ts` sada uvozi `withSentryConfig` iz `@sentry/nextjs/config`. Ako se ponovo pojavi u build logu, to je regresija, a ne benigni warning.
 
 ### 4. Vercel `NEXT_PUBLIC_*` env vars zahtijevaju **fresh deploy**, ne cached redeploy
 
@@ -104,3 +106,4 @@ pnpm supabase:types    # regeneriše types.ts (bez --tolerant — failure ovde J
 | Datum      | Izmjena                                                                                                          |
 | ---------- | ---------------------------------------------------------------------------------------------------------------- |
 | 2026-05-08 | Inicijalna verzija (OPS.3 iz Supabase architecture audit-a 2026-05-08; promovira feedback memorije u repo docs). |
+| 2026-12-11 | Sekcija 3: `withSentryConfig` import notice popravljen; ostaje samo `sentry.client.config.ts` rename notice.     |
