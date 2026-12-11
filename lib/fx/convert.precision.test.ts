@@ -26,12 +26,12 @@ function jsonRoundTrip(rate: number): number {
 }
 
 const TYPICAL_RATES: { label: string; rate: number }[] = [
-  { label: 'EUR/BAM currency board', rate: 1.955830 },
+  { label: 'EUR/BAM currency board', rate: 1.95583 },
   { label: 'USD/EUR approx', rate: 0.9217 },
   { label: 'CHF/EUR approx', rate: 1.0712 },
   { label: 'GBP/EUR approx', rate: 0.8547 },
   { label: 'identity', rate: 1 },
-  { label: 'cross rate USD/BAM', rate: 1.955830 * 0.9217 },
+  { label: 'cross rate USD/BAM', rate: 1.95583 * 0.9217 },
   { label: 'very small rate (JPY/EUR approx)', rate: 0.006211 },
   { label: 'large rate (EUR/JPY approx)', rate: 161.0 },
   { label: 'high-precision ECB rate', rate: 1.0823456789 },
@@ -40,12 +40,9 @@ const TYPICAL_RATES: { label: string; rate: number }[] = [
 ];
 
 describe('FX rate JSON serialization precision (DL-5)', () => {
-  it.each(TYPICAL_RATES)(
-    'JSON round-trip is lossless for $label ($rate)',
-    ({ rate }) => {
-      expect(jsonRoundTrip(rate)).toBe(rate);
-    },
-  );
+  it.each(TYPICAL_RATES)('JSON round-trip is lossless for $label ($rate)', ({ rate }) => {
+    expect(jsonRoundTrip(rate)).toBe(rate);
+  });
 
   it.each(TYPICAL_RATES)(
     'JSON string decimal representation matches numeric(20,10) precision for $label',
@@ -60,7 +57,7 @@ describe('FX rate JSON serialization precision (DL-5)', () => {
   );
 
   it('accumulated rounding across 200 BAM/EUR transactions stays within 1 cent', () => {
-    const rate = 1 / 1.955830;
+    const rate = 1 / 1.95583;
     let totalDrift = 0;
 
     for (let i = 1; i <= 200; i++) {

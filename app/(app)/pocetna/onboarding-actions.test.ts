@@ -1,11 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // vi.stubEnv used to safely toggle NODE_ENV per-test (assigning to
 // process.env.NODE_ENV directly is read-only in vitest's typings).
-import {
-  completeOnboarding,
-  markOnboardingStep,
-  resetOnboarding,
-} from './onboarding-actions';
+import { completeOnboarding, markOnboardingStep, resetOnboarding } from './onboarding-actions';
 
 vi.mock('next/cache', () => ({
   revalidatePath: vi.fn(),
@@ -112,9 +108,7 @@ describe('markOnboardingStep', () => {
 
   it('returns DATABASE_ERROR when select fails', async () => {
     getUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
-    from.mockReturnValueOnce(
-      fluent({ data: null, error: { message: 'PG select error' } }),
-    );
+    from.mockReturnValueOnce(fluent({ data: null, error: { message: 'PG select error' } }));
     const r = await markOnboardingStep(1);
     expect(r.success).toBe(false);
     if (!r.success) expect(r.error).toBe('DATABASE_ERROR');

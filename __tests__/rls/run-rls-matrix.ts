@@ -176,7 +176,10 @@ export function registerRlsMatrix<T extends TableName>(opts: RlsMatrixOptions<T>
 
   // ─── Test 2: cross-user SELECT denied ─────────────────────────────────────
   it("A cannot SELECT B's row (RLS filters silently)", async () => {
-    const res = await clientA.from(opts.tableName).select('id').eq('id' as never, rowBId);
+    const res = await clientA
+      .from(opts.tableName)
+      .select('id')
+      .eq('id' as never, rowBId);
     expect(res.error, res.error?.message).toBeNull();
     expect(res.data ?? []).toEqual([]);
   });
@@ -199,12 +202,20 @@ export function registerRlsMatrix<T extends TableName>(opts: RlsMatrixOptions<T>
 
   // ─── Test 4: cross-user DELETE denied ─────────────────────────────────────
   it("A cannot DELETE B's row (0 rows affected)", async () => {
-    const del = await clientA.from(opts.tableName).delete().eq('id' as never, rowBId).select('id');
+    const del = await clientA
+      .from(opts.tableName)
+      .delete()
+      .eq('id' as never, rowBId)
+      .select('id');
     expect(del.error, del.error?.message).toBeNull();
     expect(del.data ?? []).toEqual([]);
 
     // Verify row still exists via admin client.
-    const check = await admin.from(opts.tableName).select('id').eq('id' as never, rowBId).single();
+    const check = await admin
+      .from(opts.tableName)
+      .select('id')
+      .eq('id' as never, rowBId)
+      .single();
     expect(check.error, check.error?.message).toBeNull();
     expect((check.data as { id?: string } | null)?.id).toBe(rowBId);
   });

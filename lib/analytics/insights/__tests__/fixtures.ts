@@ -2,11 +2,7 @@
  * Shared fixtures for insight detector tests. Each helper returns a literal
  * shape — no real Supabase calls. Detectors are pure functions over context.
  */
-import type {
-  DetectorContext,
-  InsightsAccountRow,
-  InsightsTxRow,
-} from '../types';
+import type { DetectorContext, InsightsAccountRow, InsightsTxRow } from '../types';
 import type { BudgetWithProgress } from '@/lib/queries/budgets';
 import type { ActiveRecurring } from '@/lib/queries/recurring';
 
@@ -154,9 +150,7 @@ export function makeRecurring(opts: MakeRecurringOpts = {}): ActiveRecurring {
 
 // ─── Account factory ──────────────────────────────────────────────────────────
 
-export function makeAccount(
-  overrides: Partial<InsightsAccountRow> = {},
-): InsightsAccountRow {
+export function makeAccount(overrides: Partial<InsightsAccountRow> = {}): InsightsAccountRow {
   return {
     id: overrides.id ?? 'acc-01',
     name: overrides.name ?? 'Glavni',

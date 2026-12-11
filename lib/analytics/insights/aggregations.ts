@@ -127,8 +127,7 @@ export function computeCategoryMonthlyStats(
         trailingSum += v;
       }
     }
-    const prev3AvgCents =
-      monthsCovered > 0 ? trailingSum / BigInt(monthsCovered) : 0n;
+    const prev3AvgCents = monthsCovered > 0 ? trailingSum / BigInt(monthsCovered) : 0n;
     out.set(categoryId, { categoryId, lastMonthCents, prev3AvgCents, monthsCovered });
   }
   return out;

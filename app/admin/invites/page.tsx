@@ -36,9 +36,7 @@ export default async function InvitesAdminPage() {
 
   // Resolve used_by → email via the auth admin SDK. ListUsers is fine for the
   // closed-beta scale; if it grows we'll switch to a paginated lookup.
-  const userIds = new Set(
-    rows.map((r) => r.used_by).filter((v): v is string => v !== null),
-  );
+  const userIds = new Set(rows.map((r) => r.used_by).filter((v): v is string => v !== null));
   const emailById = new Map<string, string>();
   if (userIds.size > 0) {
     const { data: list } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });

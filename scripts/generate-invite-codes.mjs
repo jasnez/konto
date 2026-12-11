@@ -84,9 +84,7 @@ async function main() {
   // CSV header on stderr so `> invites.csv` captures only the data.
   process.stdout.write('code,notes,expires_at\n');
   for (const row of data) {
-    const escapedNotes = row.notes
-      ? `"${String(row.notes).replace(/"/g, '""')}"`
-      : '';
+    const escapedNotes = row.notes ? `"${String(row.notes).replace(/"/g, '""')}"` : '';
     process.stdout.write(`${row.code},${escapedNotes},${row.expires_at}\n`);
   }
 

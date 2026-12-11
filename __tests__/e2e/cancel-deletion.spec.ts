@@ -12,12 +12,7 @@
  */
 import { createHmac, randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
-import {
-  cleanupTestUser,
-  mustEnv,
-  setProfileDeletedAt,
-  signInAsTestUser,
-} from './helpers';
+import { cleanupTestUser, mustEnv, setProfileDeletedAt, signInAsTestUser } from './helpers';
 
 function generateCancelToken(userId: string, secret: string, exp: number): string {
   const payload = { sub: userId, exp, jti: randomUUID() };

@@ -15,7 +15,14 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,7 +72,8 @@ function must(name) {
 }
 
 function e2eBaseUrl() {
-  const raw = process.env.E2E_BASE_URL ?? process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:4173';
+  const raw =
+    process.env.E2E_BASE_URL ?? process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:4173';
   return raw.replace(/localhost/gu, '127.0.0.1');
 }
 
@@ -186,7 +194,9 @@ async function e2eCookieHeader() {
 
   const setLines = getSetCookieLines(loginRes);
   if (setLines.length === 0) {
-    throw new Error('Nema Set-Cookie odgovora; provjeri da server radi i da je ruta /api/test-auth/login dostupna.');
+    throw new Error(
+      'Nema Set-Cookie odgovora; provjeri da server radi i da je ruta /api/test-auth/login dostupna.',
+    );
   }
   return { cookie: setCookieFromSetCookieLines(setLines), userId, admin };
 }
@@ -297,7 +307,9 @@ async function main() {
   }
 
   if (strict && failStrict) {
-    console.error('\nLIGHTHOUSE_STRICT=1: neki rezultati ispod praga (Performance ≥ 90, A11y 100).');
+    console.error(
+      '\nLIGHTHOUSE_STRICT=1: neki rezultati ispod praga (Performance ≥ 90, A11y 100).',
+    );
     process.exit(1);
   }
 }

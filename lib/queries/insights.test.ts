@@ -1,10 +1,6 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  countActiveInsights,
-  listInsights,
-  type InsightsSupabaseClient,
-} from './insights';
+import { countActiveInsights, listInsights, type InsightsSupabaseClient } from './insights';
 
 interface CapturedCall {
   table: string;

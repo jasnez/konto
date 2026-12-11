@@ -46,10 +46,7 @@ export const categoryAnomalyDetector: Detector = {
 
     // Resolve category meta via a lookup over transactions (faster than a
     // separate query — we already have it in context).
-    const categoryMeta = new Map<
-      string,
-      { name: string; kind: string }
-    >();
+    const categoryMeta = new Map<string, { name: string; kind: string }>();
     for (const t of ctx.transactions) {
       if (t.categoryId !== null && !categoryMeta.has(t.categoryId)) {
         categoryMeta.set(t.categoryId, {

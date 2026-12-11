@@ -38,7 +38,10 @@ const BANNED_PATTERNS = [
   // Catch every Bosnian/Croatian declension of "Faza" (Faza/Fazu/Faze/Fazi…)
   // followed by a digit. Phase F4 caught "u Fazi 3" leaking past the original
   // narrower rule that only matched the nominative form.
-  { regex: /\bFaz[a-z]*\s+\d/i, hint: 'Internal phase markers ne smiju biti u user-facing tekstu.' },
+  {
+    regex: /\bFaz[a-z]*\s+\d/i,
+    hint: 'Internal phase markers ne smiju biti u user-facing tekstu.',
+  },
   { regex: /\bSplit\s*\(/i, hint: 'Koristi "Podijeli" za korisnički vidljiv tekst.' },
 ];
 

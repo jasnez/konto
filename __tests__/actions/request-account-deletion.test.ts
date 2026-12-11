@@ -109,9 +109,9 @@ describe('requestAccountDeletion', () => {
         update: () => ({
           eq: (): Promise<{ error: null }> => {
             profileEqCalls += 1;
-            return (
-              profileEqCalls === 1 ? profileUpdateEq() : rollbackEq()
-            ) as Promise<{ error: null }>;
+            return (profileEqCalls === 1 ? profileUpdateEq() : rollbackEq()) as Promise<{
+              error: null;
+            }>;
           },
         }),
       }),

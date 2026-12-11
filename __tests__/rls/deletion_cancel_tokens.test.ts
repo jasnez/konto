@@ -15,13 +15,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/supabase/types';
-import {
-  adminClient,
-  assertEnv,
-  createUser,
-  signedInClient,
-  SHOULD_RUN,
-} from './helpers';
+import { adminClient, assertEnv, createUser, signedInClient, SHOULD_RUN } from './helpers';
 
 describe.skipIf(!SHOULD_RUN)('deletion_cancel_tokens RLS', () => {
   let admin: SupabaseClient<Database>;
@@ -80,19 +74,11 @@ describe.skipIf(!SHOULD_RUN)('deletion_cancel_tokens RLS', () => {
   });
 
   it('authenticated cannot DELETE (no policy → 0 rows)', async () => {
-    const del = await clientA
-      .from('deletion_cancel_tokens')
-      .delete()
-      .eq('jti', jti)
-      .select('jti');
+    const del = await clientA.from('deletion_cancel_tokens').delete().eq('jti', jti).select('jti');
     expect(del.error).toBeNull();
     expect(del.data ?? []).toEqual([]);
 
-    const check = await admin
-      .from('deletion_cancel_tokens')
-      .select('jti')
-      .eq('jti', jti)
-      .single();
+    const check = await admin.from('deletion_cancel_tokens').select('jti').eq('jti', jti).single();
     expect(check.error).toBeNull();
     expect(check.data?.jti).toBe(jti);
   });

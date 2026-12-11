@@ -51,9 +51,7 @@ function InsightsWidgetEmptyState() {
   return (
     <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed p-6 text-center">
       <CheckCircle2 className="h-7 w-7 text-emerald-500" aria-hidden />
-      <p className="max-w-sm text-sm text-muted-foreground">
-        Nema novih uvida. Sve je u redu.
-      </p>
+      <p className="max-w-sm text-sm text-muted-foreground">Nema novih uvida. Sve je u redu.</p>
     </div>
   );
 }
@@ -73,7 +71,10 @@ export function InsightsWidgetRow({ insight, trailing }: InsightsWidgetRowProps)
   const palette = severityClasses(insight.severity);
   return (
     <li className="flex items-start gap-3" data-testid="insight-row" data-insight-id={insight.id}>
-      <span className={cn('mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full', palette.dot)} aria-hidden />
+      <span
+        className={cn('mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full', palette.dot)}
+        aria-hidden
+      />
       <div className="min-w-0 flex-1">
         <Link href="/uvidi" className="block hover:underline">
           <h3 className="truncate text-sm font-medium">{insight.title}</h3>

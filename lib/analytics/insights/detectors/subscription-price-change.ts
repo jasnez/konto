@@ -62,8 +62,7 @@ export const subscriptionPriceChangeDetector: Detector = {
 
       const latestAbs =
         latest.baseAmountCents < 0n ? -latest.baseAmountCents : latest.baseAmountCents;
-      const avgAbs =
-        r.averageAmountCents < 0n ? -r.averageAmountCents : r.averageAmountCents;
+      const avgAbs = r.averageAmountCents < 0n ? -r.averageAmountCents : r.averageAmountCents;
       if (avgAbs === 0n) continue;
 
       const ratio = Number(latestAbs) / Number(avgAbs);

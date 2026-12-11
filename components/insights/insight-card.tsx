@@ -39,7 +39,10 @@ export function InsightCard({ insight, mode, onDismiss, onRestore }: InsightCard
       {/* Header: severity + type label + relative time */}
       <header className="flex flex-wrap items-center gap-2 text-xs">
         <span
-          className={cn('inline-flex items-center rounded-full px-2 py-0.5 font-medium', palette.pill)}
+          className={cn(
+            'inline-flex items-center rounded-full px-2 py-0.5 font-medium',
+            palette.pill,
+          )}
         >
           {palette.label}
         </span>
