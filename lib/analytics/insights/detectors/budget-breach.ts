@@ -48,13 +48,9 @@ function computePeriodWindow(
   today: Date,
 ): { periodStart: Date; totalDays: number; daysElapsed: number } {
   if (period === 'monthly') {
-    const periodStart = new Date(
-      Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1),
-    );
+    const periodStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
     // Days in this calendar month
-    const nextMonth = new Date(
-      Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1),
-    );
+    const nextMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1));
     const totalDays = Math.round(
       (nextMonth.getTime() - periodStart.getTime()) / (24 * 60 * 60 * 1000),
     );
@@ -92,8 +88,7 @@ export const budgetBreachPredictor: Detector = {
       // Linear projection: scale current spend to end-of-period.
       // Use bigint math via integer-equivalent (cents × totalDays / daysElapsed).
       // We KNOW daysElapsed > 0 here because of the check above.
-      const projectedCents =
-        (b.spentCents * BigInt(totalDays)) / BigInt(daysElapsed);
+      const projectedCents = (b.spentCents * BigInt(totalDays)) / BigInt(daysElapsed);
 
       if (b.amountCents === 0n) continue; // misconfigured budget; skip
 

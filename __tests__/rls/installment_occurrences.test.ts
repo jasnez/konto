@@ -15,13 +15,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/supabase/types';
-import {
-  adminClient,
-  assertEnv,
-  createUser,
-  signedInClient,
-  SHOULD_RUN,
-} from './helpers';
+import { adminClient, assertEnv, createUser, signedInClient, SHOULD_RUN } from './helpers';
 
 async function seedPlanFor(
   admin: SupabaseClient<Database>,
@@ -113,19 +107,13 @@ describe.skipIf(!SHOULD_RUN)('installment_occurrences RLS', () => {
     expect(ins.error, ins.error?.message).toBeNull();
     expect(ins.data?.length).toBeGreaterThan(0);
 
-    const list = await clientA
-      .from('installment_occurrences')
-      .select('id')
-      .eq('plan_id', planAId);
+    const list = await clientA.from('installment_occurrences').select('id').eq('plan_id', planAId);
     expect(list.error).toBeNull();
     expect((list.data ?? []).length).toBeGreaterThan(0);
   });
 
   it("A cannot SELECT occurrences of B's plan", async () => {
-    const res = await clientA
-      .from('installment_occurrences')
-      .select('id')
-      .eq('id', occurrenceBId);
+    const res = await clientA.from('installment_occurrences').select('id').eq('id', occurrenceBId);
     expect(res.error).toBeNull();
     expect(res.data ?? []).toEqual([]);
   });

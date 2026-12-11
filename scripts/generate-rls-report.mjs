@@ -24,13 +24,17 @@ const RESULTS_PATH = path.resolve('tests/security/rls-results.json');
 const HTML_PATH = path.resolve('tests/security/RLS_REPORT.html');
 
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  })[c]);
+  return String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[c],
+  );
 }
 
 function badge(state) {
@@ -157,7 +161,9 @@ async function main() {
   await fs.mkdir(path.dirname(HTML_PATH), { recursive: true });
   await fs.writeFile(HTML_PATH, html, 'utf8');
   console.log(`Wrote ${HTML_PATH}`);
-  console.log(`Totals: ${totals.passed} passed, ${totals.failed} failed, ${totals.skipped} skipped across ${totals.files} files.`);
+  console.log(
+    `Totals: ${totals.passed} passed, ${totals.failed} failed, ${totals.skipped} skipped across ${totals.files} files.`,
+  );
   if (totals.failed > 0) process.exit(1);
 }
 

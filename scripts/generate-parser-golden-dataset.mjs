@@ -81,7 +81,8 @@ function buildTransactions(bankIdx, statementIdx, period, currency) {
     const base = 1000 + ((bankIdx + 1) * 137 + i * 41 + statementIdx * 53);
     const amountMinor = i % 5 === 0 ? base * 3 : -base;
     const description = pickDescription(bankIdx, statementIdx, i);
-    const reference = i % 3 === 0 ? `REF-${bankIdx + 1}${statementIdx + 1}${String(i + 1).padStart(2, '0')}` : null;
+    const reference =
+      i % 3 === 0 ? `REF-${bankIdx + 1}${statementIdx + 1}${String(i + 1).padStart(2, '0')}` : null;
     transactions.push({
       date,
       amountMinor,

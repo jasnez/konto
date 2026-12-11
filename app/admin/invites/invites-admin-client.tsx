@@ -138,7 +138,8 @@ export function InvitesAdminClient({ invites }: InvitesAdminClientProps) {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Za batch (npr. 20 kodova) koristi <code>pnpm tsx scripts/generate-invite-codes.mjs 20</code>.
+            Za batch (npr. 20 kodova) koristi{' '}
+            <code>pnpm tsx scripts/generate-invite-codes.mjs 20</code>.
           </p>
         </CardContent>
       </Card>

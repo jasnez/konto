@@ -38,14 +38,54 @@ describe('unusualTransactionDetector', () => {
   it('flags a tx > μ + 2σ as info', () => {
     // μ ≈ 5000, σ = 0 (all baseline equal). Need >0 σ. Add jitter:
     const transactions = [
-      makeTx({ date: '2026-04-01', amountCents: -4500, categoryId: 'cat-shop', categoryName: 'Shopping' }),
-      makeTx({ date: '2026-04-02', amountCents: -5500, categoryId: 'cat-shop', categoryName: 'Shopping' }),
-      makeTx({ date: '2026-04-03', amountCents: -4800, categoryId: 'cat-shop', categoryName: 'Shopping' }),
-      makeTx({ date: '2026-04-04', amountCents: -5200, categoryId: 'cat-shop', categoryName: 'Shopping' }),
-      makeTx({ date: '2026-04-05', amountCents: -4700, categoryId: 'cat-shop', categoryName: 'Shopping' }),
-      makeTx({ date: '2026-04-06', amountCents: -5300, categoryId: 'cat-shop', categoryName: 'Shopping' }),
-      makeTx({ date: '2026-04-07', amountCents: -4900, categoryId: 'cat-shop', categoryName: 'Shopping' }),
-      makeTx({ date: '2026-04-08', amountCents: -5100, categoryId: 'cat-shop', categoryName: 'Shopping' }),
+      makeTx({
+        date: '2026-04-01',
+        amountCents: -4500,
+        categoryId: 'cat-shop',
+        categoryName: 'Shopping',
+      }),
+      makeTx({
+        date: '2026-04-02',
+        amountCents: -5500,
+        categoryId: 'cat-shop',
+        categoryName: 'Shopping',
+      }),
+      makeTx({
+        date: '2026-04-03',
+        amountCents: -4800,
+        categoryId: 'cat-shop',
+        categoryName: 'Shopping',
+      }),
+      makeTx({
+        date: '2026-04-04',
+        amountCents: -5200,
+        categoryId: 'cat-shop',
+        categoryName: 'Shopping',
+      }),
+      makeTx({
+        date: '2026-04-05',
+        amountCents: -4700,
+        categoryId: 'cat-shop',
+        categoryName: 'Shopping',
+      }),
+      makeTx({
+        date: '2026-04-06',
+        amountCents: -5300,
+        categoryId: 'cat-shop',
+        categoryName: 'Shopping',
+      }),
+      makeTx({
+        date: '2026-04-07',
+        amountCents: -4900,
+        categoryId: 'cat-shop',
+        categoryName: 'Shopping',
+      }),
+      makeTx({
+        date: '2026-04-08',
+        amountCents: -5100,
+        categoryId: 'cat-shop',
+        categoryName: 'Shopping',
+      }),
       // Outlier — way above 2σ
       makeTx({
         date: '2026-05-01',
@@ -77,14 +117,54 @@ describe('unusualTransactionDetector', () => {
 
   it('skips recurring-linked transactions', () => {
     const transactions = [
-      makeTx({ date: '2026-04-01', amountCents: -4500, categoryId: 'cat-x', categoryKind: 'expense' }),
-      makeTx({ date: '2026-04-02', amountCents: -5500, categoryId: 'cat-x', categoryKind: 'expense' }),
-      makeTx({ date: '2026-04-03', amountCents: -4800, categoryId: 'cat-x', categoryKind: 'expense' }),
-      makeTx({ date: '2026-04-04', amountCents: -5200, categoryId: 'cat-x', categoryKind: 'expense' }),
-      makeTx({ date: '2026-04-05', amountCents: -4700, categoryId: 'cat-x', categoryKind: 'expense' }),
-      makeTx({ date: '2026-04-06', amountCents: -5300, categoryId: 'cat-x', categoryKind: 'expense' }),
-      makeTx({ date: '2026-04-07', amountCents: -4900, categoryId: 'cat-x', categoryKind: 'expense' }),
-      makeTx({ date: '2026-04-08', amountCents: -5100, categoryId: 'cat-x', categoryKind: 'expense' }),
+      makeTx({
+        date: '2026-04-01',
+        amountCents: -4500,
+        categoryId: 'cat-x',
+        categoryKind: 'expense',
+      }),
+      makeTx({
+        date: '2026-04-02',
+        amountCents: -5500,
+        categoryId: 'cat-x',
+        categoryKind: 'expense',
+      }),
+      makeTx({
+        date: '2026-04-03',
+        amountCents: -4800,
+        categoryId: 'cat-x',
+        categoryKind: 'expense',
+      }),
+      makeTx({
+        date: '2026-04-04',
+        amountCents: -5200,
+        categoryId: 'cat-x',
+        categoryKind: 'expense',
+      }),
+      makeTx({
+        date: '2026-04-05',
+        amountCents: -4700,
+        categoryId: 'cat-x',
+        categoryKind: 'expense',
+      }),
+      makeTx({
+        date: '2026-04-06',
+        amountCents: -5300,
+        categoryId: 'cat-x',
+        categoryKind: 'expense',
+      }),
+      makeTx({
+        date: '2026-04-07',
+        amountCents: -4900,
+        categoryId: 'cat-x',
+        categoryKind: 'expense',
+      }),
+      makeTx({
+        date: '2026-04-08',
+        amountCents: -5100,
+        categoryId: 'cat-x',
+        categoryKind: 'expense',
+      }),
       // Outlier but linked to recurring
       makeTx({
         date: '2026-05-01',

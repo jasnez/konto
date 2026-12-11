@@ -65,11 +65,7 @@ export default async function GoalsPage() {
 
   return (
     <div className="container mx-auto max-w-5xl p-4 sm:p-6">
-      <GoalsClient
-        initialGoals={serialized}
-        accounts={accounts}
-        baseCurrency={baseCurrency}
-      />
+      <GoalsClient initialGoals={serialized} accounts={accounts} baseCurrency={baseCurrency} />
     </div>
   );
 }

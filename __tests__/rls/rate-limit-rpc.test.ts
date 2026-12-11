@@ -12,13 +12,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/supabase/types';
-import {
-  SHOULD_RUN,
-  adminClient,
-  assertEnv,
-  createUser,
-  signedInClient,
-} from './helpers';
+import { SHOULD_RUN, adminClient, assertEnv, createUser, signedInClient } from './helpers';
 import { IMPORT_PARSE_MAX, IMPORT_PARSE_WINDOW_SEC } from '@/lib/server/rate-limit';
 
 describe.skipIf(!SHOULD_RUN)('MT-4: check_rate_limit_and_record RPC enforcement', () => {
@@ -44,9 +38,10 @@ describe.skipIf(!SHOULD_RUN)('MT-4: check_rate_limit_and_record RPC enforcement'
     // Call the RPC IMPORT_PARSE_MAX times — each should return true.
     for (let i = 0; i < IMPORT_PARSE_MAX; i++) {
       const { data, error } = await (
-        userClient.rpc as (fn: string, args: Record<string, unknown>) => ReturnType<
-          typeof userClient.rpc
-        >
+        userClient.rpc as (
+          fn: string,
+          args: Record<string, unknown>,
+        ) => ReturnType<typeof userClient.rpc>
       )('check_rate_limit_and_record', {
         p_user_id: userId,
         p_action: 'parse',
@@ -59,9 +54,10 @@ describe.skipIf(!SHOULD_RUN)('MT-4: check_rate_limit_and_record RPC enforcement'
 
     // The next call (IMPORT_PARSE_MAX + 1) must be blocked.
     const { data: blocked, error: blockErr } = await (
-      userClient.rpc as (fn: string, args: Record<string, unknown>) => ReturnType<
-        typeof userClient.rpc
-      >
+      userClient.rpc as (
+        fn: string,
+        args: Record<string, unknown>,
+      ) => ReturnType<typeof userClient.rpc>
     )('check_rate_limit_and_record', {
       p_user_id: userId,
       p_action: 'parse',
@@ -75,9 +71,10 @@ describe.skipIf(!SHOULD_RUN)('MT-4: check_rate_limit_and_record RPC enforcement'
   it('rejects a call where p_user_id does not match auth.uid()', async () => {
     const otherId = '00000000-0000-4000-8000-000000000001';
     const { error } = await (
-      userClient.rpc as (fn: string, args: Record<string, unknown>) => ReturnType<
-        typeof userClient.rpc
-      >
+      userClient.rpc as (
+        fn: string,
+        args: Record<string, unknown>,
+      ) => ReturnType<typeof userClient.rpc>
     )('check_rate_limit_and_record', {
       p_user_id: otherId,
       p_action: 'parse',

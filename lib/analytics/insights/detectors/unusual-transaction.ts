@@ -75,9 +75,7 @@ export const unusualTransactionDetector: Detector = {
         const ageDays = daysBetween(t.transactionDate, ctx.today);
         if (ageDays > MAX_AGE_DAYS) continue;
         if (ageDays < 0) continue; // future-dated; ignore
-        const absAmount = Number(
-          t.baseAmountCents < 0n ? -t.baseAmountCents : t.baseAmountCents,
-        );
+        const absAmount = Number(t.baseAmountCents < 0n ? -t.baseAmountCents : t.baseAmountCents);
         if (absAmount <= mean + Z_INFO * stdDev) continue;
 
         const z = (absAmount - mean) / stdDev;

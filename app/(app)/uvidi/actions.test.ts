@@ -228,9 +228,7 @@ describe('undismissInsight', () => {
   it('returns DATABASE_ERROR for non-23505 update failure', async () => {
     getUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
     from.mockReturnValueOnce(fluent({ data: { id: VALID_UUID }, error: null }));
-    from.mockReturnValueOnce(
-      fluent({ data: null, error: { message: 'boom', code: 'XX000' } }),
-    );
+    from.mockReturnValueOnce(fluent({ data: null, error: { message: 'boom', code: 'XX000' } }));
     const r = await undismissInsight(VALID_UUID);
     expect(r.success).toBe(false);
     if (!r.success) expect(r.error).toBe('DATABASE_ERROR');

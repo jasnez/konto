@@ -61,11 +61,7 @@ describe.skipIf(!SHOULD_RUN)('invite_codes RLS', () => {
     expiredCode = mkCode();
 
     // Seed a live code (used_at null, expires_at in the future).
-    const live = await admin
-      .from('invite_codes')
-      .insert({ code: liveCode })
-      .select('id')
-      .single();
+    const live = await admin.from('invite_codes').insert({ code: liveCode }).select('id').single();
     if (live.error) throw live.error;
     liveCodeId = live.data.id;
 
@@ -91,9 +87,7 @@ describe.skipIf(!SHOULD_RUN)('invite_codes RLS', () => {
   });
 
   it('authenticated cannot INSERT (no policy)', async () => {
-    const ins = await clientA
-      .from('invite_codes')
-      .insert({ code: mkCode() });
+    const ins = await clientA.from('invite_codes').insert({ code: mkCode() });
     expect(ins.error).not.toBeNull();
     expect((ins.error?.message ?? '').toLowerCase()).toMatch(/row-level security|violates|denied/);
   });
@@ -109,19 +103,11 @@ describe.skipIf(!SHOULD_RUN)('invite_codes RLS', () => {
   });
 
   it('authenticated cannot DELETE (no policy → 0 rows)', async () => {
-    const del = await clientA
-      .from('invite_codes')
-      .delete()
-      .eq('id', liveCodeId)
-      .select('id');
+    const del = await clientA.from('invite_codes').delete().eq('id', liveCodeId).select('id');
     expect(del.error).toBeNull();
     expect(del.data ?? []).toEqual([]);
 
-    const check = await admin
-      .from('invite_codes')
-      .select('id')
-      .eq('id', liveCodeId)
-      .single();
+    const check = await admin.from('invite_codes').select('id').eq('id', liveCodeId).single();
     expect(check.error).toBeNull();
     expect(check.data?.id).toBe(liveCodeId);
   });

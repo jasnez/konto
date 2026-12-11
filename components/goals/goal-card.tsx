@@ -37,7 +37,10 @@ function ProgressCircle({ progress, color, label, size = CIRCLE_SIZE }: Progress
   const offset = circ * (1 - Math.min(1, Math.max(0, progress)));
 
   return (
-    <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
+    <div
+      className="relative flex items-center justify-center"
+      style={{ width: size, height: size }}
+    >
       <svg
         width={size}
         height={size}
@@ -173,7 +176,9 @@ export function GoalCard({ goal, onEdit, onAddContribution, onDelete }: GoalCard
         <div className="min-w-0 flex-1 space-y-1 text-sm">
           <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
             <span className="font-mono font-semibold tabular-nums">
-              {formatMoney(goal.currentAmountCents, goal.currency, 'bs-BA', { showCurrency: false })}
+              {formatMoney(goal.currentAmountCents, goal.currency, 'bs-BA', {
+                showCurrency: false,
+              })}
             </span>
             <span className="text-muted-foreground">/</span>
             <span className="font-mono tabular-nums text-muted-foreground">

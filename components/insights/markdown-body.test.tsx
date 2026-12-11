@@ -29,9 +29,7 @@ describe('MarkdownBody', () => {
   });
 
   it('preserves newlines via whitespace-pre-line', () => {
-    const { container } = render(
-      <MarkdownBody>{'Prvi red.\nDrugi red.'}</MarkdownBody>,
-    );
+    const { container } = render(<MarkdownBody>{'Prvi red.\nDrugi red.'}</MarkdownBody>);
     const p = container.querySelector('p');
     expect(p).not.toBeNull();
     expect(p?.className).toContain('whitespace-pre-line');

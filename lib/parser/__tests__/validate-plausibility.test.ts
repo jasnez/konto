@@ -59,9 +59,7 @@ describe('validatePlausibility — date range', () => {
   it('accepts transaction on period boundary', () => {
     const txStart = { ...validTx, date: '2026-01-01' };
     const txEnd = { ...validTx, date: '2026-01-31' };
-    const { transactions } = validatePlausibility(
-      makeResult({ transactions: [txStart, txEnd] }),
-    );
+    const { transactions } = validatePlausibility(makeResult({ transactions: [txStart, txEnd] }));
     expect(transactions).toHaveLength(2);
   });
 

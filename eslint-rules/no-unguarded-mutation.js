@@ -114,9 +114,9 @@ export default {
     messages: {
       missingUserIdEq:
         'Supabase {{ method }}() on user-owned table "{{ table }}" must include ' +
-        '.eq(\'user_id\', userId) in the same chain. ' +
+        ".eq('user_id', userId) in the same chain. " +
         'Without it, RLS is the only ownership guard — one missing policy = data leak. ' +
-        'Add .eq(\'user_id\', userId) or, if ownership is verified via a related table, ' +
+        "Add .eq('user_id', userId) or, if ownership is verified via a related table, " +
         'add // eslint-disable-next-line local/no-unguarded-mutation -- reason',
     },
     schema: [],

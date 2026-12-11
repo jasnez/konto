@@ -64,14 +64,12 @@ describe.skipIf(!SHOULD_RUN)('merchants + merchant_aliases RLS', () => {
   });
 
   it("A cannot create an alias referencing B's merchant (user_owns_merchant denies)", async () => {
-    const ins = await clientA
-      .from('merchant_aliases')
-      .insert({
-        user_id: userAId,
-        merchant_id: merchantBId,
-        pattern: 'impostor',
-        pattern_type: 'exact',
-      });
+    const ins = await clientA.from('merchant_aliases').insert({
+      user_id: userAId,
+      merchant_id: merchantBId,
+      pattern: 'impostor',
+      pattern_type: 'exact',
+    });
     expect(ins.error).not.toBeNull();
     expect(ins.error?.message.toLowerCase()).toMatch(/row-level security|violates/);
   });
@@ -97,14 +95,12 @@ describe.skipIf(!SHOULD_RUN)('merchants + merchant_aliases RLS', () => {
       .select('id');
     expect(softDelete.error).toBeNull();
 
-    const aliasAttempt = await clientA
-      .from('merchant_aliases')
-      .insert({
-        user_id: userAId,
-        merchant_id: merchantId,
-        pattern: 'ghost',
-        pattern_type: 'exact',
-      });
+    const aliasAttempt = await clientA.from('merchant_aliases').insert({
+      user_id: userAId,
+      merchant_id: merchantId,
+      pattern: 'ghost',
+      pattern_type: 'exact',
+    });
     expect(aliasAttempt.error).not.toBeNull();
     expect(aliasAttempt.error?.message.toLowerCase()).toMatch(/row-level security|violates/);
   });

@@ -17,13 +17,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/supabase/types';
-import {
-  SHOULD_RUN,
-  adminClient,
-  assertEnv,
-  createUser,
-  signedInClient,
-} from './helpers';
+import { SHOULD_RUN, adminClient, assertEnv, createUser, signedInClient } from './helpers';
 
 describe.skipIf(!SHOULD_RUN)('DL-2: transfer pair symmetry', () => {
   let admin: SupabaseClient<Database>;
@@ -59,7 +53,6 @@ describe.skipIf(!SHOULD_RUN)('DL-2: transfer pair symmetry', () => {
       .single();
     if (accB.error) throw accB.error;
     accountBId = accB.data.id;
-
   });
 
   afterAll(async () => {
@@ -69,9 +62,10 @@ describe.skipIf(!SHOULD_RUN)('DL-2: transfer pair symmetry', () => {
 
   async function createPairViaRpc(): Promise<{ fromId: string; toId: string }> {
     const { data, error } = await (
-      userAClient.rpc as (fn: string, args: Record<string, unknown>) => ReturnType<
-        typeof userAClient.rpc
-      >
+      userAClient.rpc as (
+        fn: string,
+        args: Record<string, unknown>,
+      ) => ReturnType<typeof userAClient.rpc>
     )('create_transfer_pair', {
       p_from_account_id: accountAId,
       p_to_account_id: accountBId,
