@@ -11,6 +11,11 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
+    // jsdom + Testing Library tests are CPU-bound. On a busy Windows ARM64 dev
+    // machine (emulated x64) they run 5-10x slower than on a quiet one, and the
+    // default 5 s limit then fires on tests that take ~1.5 s when idle. A test
+    // that times out also keeps running and corrupts the next test in the file.
+    testTimeout: 30_000,
     exclude: [
       '**/node_modules/**',
       '**/.next/**',
